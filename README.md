@@ -6,7 +6,7 @@ The application allows users to browse products by category, search and sort pro
 
 ## Live Preview
 
-[DEMO LINK]
+[Nice Gadgets – Live Demo](https://aamaltseva-sqwosh.github.io/react-product-catalog/)
 
 ## Design Reference
 
