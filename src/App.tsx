@@ -1,21 +1,43 @@
-import React from 'react';
-import './App.scss';
+import { Navigate, Route, Routes } from 'react-router-dom';
 
-interface Props {
-  onClick: () => void;
-  children: React.ReactNode;
-}
+import { AppLayout } from './components/AppLayout';
+import { CartPage } from './pages/CartPage';
+import { FavoritesPage } from './pages/FavoritesPage';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ProductDetailsPage } from './pages/ProductDetailsPage';
+import { ProductsPage } from './pages/ProductsPage';
 
-export const Provider: React.FC<Props> = React.memo(({ onClick, children }) => (
-  <button type="button" onClick={onClick}>
-    {children}
-  </button>
-));
-
-export const App: React.FC = () => {
+export const App = () => {
   return (
-    <div className="starter">
-      <Provider onClick={() => ({})}>TodoList</Provider>
-    </div>
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+
+        <Route
+          path="phones"
+          element={<ProductsPage category="phones" title="Mobile phones" />}
+        />
+
+        <Route
+          path="tablets"
+          element={<ProductsPage category="tablets" title="Tablets" />}
+        />
+
+        <Route
+          path="accessories"
+          element={<ProductsPage category="accessories" title="Accessories" />}
+        />
+
+        <Route path="product/:productId" element={<ProductDetailsPage />} />
+
+        <Route path="favorites" element={<FavoritesPage />} />
+        <Route path="cart" element={<CartPage />} />
+
+        <Route path="home" element={<Navigate to="/" replace />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 };
